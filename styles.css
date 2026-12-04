@@ -1,149 +1,549 @@
-/* Configuración General */
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    padding: 0;
-    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial', sans-serif;
-    background-color: #ffeef2; /* Rosado pastel muy suave */
+    padding: 20px;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    background:
+        radial-gradient(circle at center, #f8eee7, #eadbd0);
+
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+
+    min-height: 100vh;
+
     overflow: hidden;
+    color: #542b35;
 }
+
+
+/* =====================================
+   INTRODUCCIÓN DE FLORES
+===================================== */
+
+#intro-flores {
+    position: fixed;
+    inset: 0;
+
+    background: #f7eee7;
+
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    animation: desaparecerIntro 1s ease forwards;
+    animation-delay: 4.5s;
+}
+
+.circulo-flores {
+    position: relative;
+
+    width: 100px;
+    height: 100px;
+
+    animation: girarCirculo 4s ease-in-out forwards;
+}
+
+.flor {
+    position: absolute;
+
+    width: 115px;
+    height: 115px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 3px solid #f1dfd6;
+
+    opacity: 0;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%) scale(0.1);
+
+    animation: abrirFlores 2s ease-out forwards;
+}
+
+.flor-1 { --x: 0px; --y: -170px; animation-delay: 0.1s; }
+.flor-2 { --x: 120px; --y: -120px; animation-delay: 0.2s; }
+.flor-3 { --x: 170px; --y: 0px; animation-delay: 0.3s; }
+.flor-4 { --x: 120px; --y: 120px; animation-delay: 0.4s; }
+.flor-5 { --x: 0px; --y: 170px; animation-delay: 0.5s; }
+.flor-6 { --x: -120px; --y: 120px; animation-delay: 0.6s; }
+.flor-7 { --x: -170px; --y: 0px; animation-delay: 0.7s; }
+.flor-8 { --x: -120px; --y: -120px; animation-delay: 0.8s; }
+
+
+@keyframes abrirFlores {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.1);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            translate(
+                calc(-50% + var(--x)),
+                calc(-50% + var(--y))
+            )
+            scale(1);
+    }
+}
+
+@keyframes girarCirculo {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.mensaje-intro {
+    position: absolute;
+
+    bottom: 12%;
+
+    color: #722f3e;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+
+    opacity: 0;
+
+    animation: aparecerMensaje 1.5s ease 1.5s forwards;
+}
+
+@keyframes aparecerMensaje {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes desaparecerIntro {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+===================================== */
 
 .contenedor-principal {
     width: 90%;
-    max-width: 450px;
-    perspective: 1000px;
+    max-width: 480px;
+
+    position: relative;
+    z-index: 2;
 }
 
-/* Tarjetas */
-.tarjeta, .tarjeta-carta {
-    background: white;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+
+/* =====================================
+   TARJETAS
+===================================== */
+
+.tarjeta,
+.tarjeta-carta {
+
+    background: #f5eee6;
+
+    padding: 35px;
+
+    border: 1px solid #a7797b;
+
+    border-radius: 0;
+
+    box-shadow:
+        0 12px 35px rgba(74, 35, 43, 0.15);
+
     text-align: center;
-    border: 3px solid #ffb6c1;
+
     position: relative;
+
     transition: all 0.5s ease;
 }
 
 .tarjeta-carta {
-    background: #fffafb;
-    border: 2px dashed #ff6b8b;
-    max-height: 600px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8f1e8,
+            #f2e8dc
+        );
+
+    border: 2px solid #9a6870;
+
+    max-height: 85vh;
+
     overflow-y: auto;
+
+    text-align: justify;
+
+    scrollbar-color: #9a6870 #eee1d6;
+    scrollbar-width: thin;
 }
 
 .oculto {
     display: none !important;
 }
 
-/* Títulos y Textos */
-h2, h1 {
-    color: #ff527b;
-    margin-bottom: 15px;
+
+/* =====================================
+   TÍTULOS
+===================================== */
+
+h1,
+h2 {
+
+    color: #722f3e;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-weight: 600;
+
+    margin-bottom: 20px;
 }
+
+h1 {
+    font-size: 2.1rem;
+
+    text-align: center;
+
+    font-style: italic;
+
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 1.9rem;
+}
+
+
+/* =====================================
+   SUBTÍTULOS
+===================================== */
+
+.subtitulo {
+
+    display: block;
+
+    text-align: center;
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 2rem;
+
+    color: #98616a;
+
+    margin-bottom: 8px;
+}
+
+
+/* =====================================
+   PÁRRAFOS
+===================================== */
 
 p {
-    color: #634a50;
-    line-height: 1.6;
-    font-size: 1.1rem;
+
+    color: #59454a;
+
+    font-size: 1.18rem;
+
+    line-height: 1.85;
+
+    text-align: justify;
+
+    margin-bottom: 18px;
 }
+
+.contenido-texto p:first-of-type {
+    margin-top: 25px;
+}
+
+
+/* =====================================
+   FIRMA
+===================================== */
 
 .firma {
-    font-weight: bold;
-    color: #ff527b;
-    margin-top: 25px;
+
+    margin-top: 35px;
+
     text-align: right;
+
+    color: #722f3e;
+
+    font-style: italic;
 }
 
-/* Imágenes/GIFs */
+.firma span {
+
+    display: block;
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 2.5rem;
+
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   SEPARADORES
+===================================== */
+
+.separador {
+
+    text-align: center;
+
+    color: #9a6870;
+
+    font-size: 1.8rem;
+
+    margin: 20px 0;
+}
+
+.borde-flores {
+
+    text-align: center;
+
+    font-size: 1.1rem;
+
+    letter-spacing: 3px;
+
+    color: #9a6870;
+
+    margin: 15px 0;
+}
+
+
+/* =====================================
+   IMÁGENES
+===================================== */
+
 .gif-kitty {
-    width: 120px;
+
+    width: 125px;
+
     margin-bottom: 15px;
 }
 
 .gif-kitty-carta {
+
+    display: block;
+
     width: 90px;
-    margin-top: 15px;
+
+    margin: 20px auto 10px;
 }
 
-/* Botones */
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.botones {
+    margin-top: 20px;
+}
+
 .btn {
-    border: none;
-    padding: 12px 25px;
-    font-size: 1rem;
-    border-radius: 25px;
+
+    border: 1px solid #722f3e;
+
+    padding: 13px 25px;
+
+    font-size: 1.05rem;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-weight: 600;
+
     cursor: pointer;
-    font-weight: bold;
-    transition: transform 0.2s, background-color 0.2s;
-    margin: 10px;
-    font-family: inherit;
+
+    margin: 8px;
+
+    border-radius: 0;
+
+    transition: all 0.3s ease;
 }
 
 .btn:hover {
-    transform: scale(1.05);
+    transform: translateY(-3px);
 }
 
-.btn-si, .btn-abrir {
-    background-color: #ff6b8b;
-    color: white;
-    box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+.btn-si,
+.btn-abrir {
+
+    background: #722f3e;
+
+    color: #fff8f0;
+}
+
+.btn-si:hover,
+.btn-abrir:hover {
+
+    background: #51212d;
 }
 
 .btn-no {
-    background-color: #f0e2e5;
-    color: #a38a90;
+
+    background: #e9ddd2;
+
+    color: #722f3e;
 }
 
-.borde-flores {
-    font-size: 1.2rem;
-    letter-spacing: 5px;
-    color: #ffb6c1;
-    margin: 10px 0;
-}
 
-/* Decoraciones animadas de fondo */
+/* =====================================
+   DECORACIONES FLOTANTES
+===================================== */
+
 .decoraciones {
-    position: absolute;
+
+    position: fixed;
+
     width: 100%;
     height: 100%;
-    top: 0;
-    left: 0;
+
+    inset: 0;
+
     pointer-events: none;
-    z-index: -1;
+
+    z-index: 1;
 }
 
 .flotante {
+
     position: absolute;
-    font-size: 2rem;
+
+    font-size: 1.8rem;
+
     bottom: -50px;
+
     animation: flotar 8s linear infinite;
-    opacity: 0.7;
+
+    opacity: 0.5;
+
+    color: #9a6870;
 }
 
-/* Distribución aleatoria inicial para las calcomanías */
-.flotante:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 6s; }
-.flotante:nth-child(2) { left: 30%; animation-delay: 2s; animation-duration: 8s; }
-.flotante:nth-child(3) { left: 55%; animation-delay: 1s; animation-duration: 7s; }
-.flotante:nth-child(4) { left: 75%; animation-delay: 4s; animation-duration: 9s; }
-.flotante:nth-child(5) { left: 90%; animation-delay: 3s; animation-duration: 5s; }
+.flotante:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.flotante:nth-child(2) {
+    left: 30%;
+    animation-delay: 2s;
+}
+
+.flotante:nth-child(3) {
+    left: 55%;
+    animation-delay: 1s;
+}
+
+.flotante:nth-child(4) {
+    left: 75%;
+    animation-delay: 4s;
+}
+
+.flotante:nth-child(5) {
+    left: 90%;
+    animation-delay: 3s;
+}
 
 @keyframes flotar {
+
     0% {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
     }
+
     10% {
-        opacity: 0.7;
+        opacity: 0.5;
     }
+
     90% {
-        opacity: 0.7;
+        opacity: 0.5;
     }
+
     100% {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
+}
+
+
+/* =====================================
+   RESPONSIVE - CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .contenedor-principal {
+        width: 100%;
+    }
+
+    .tarjeta,
+    .tarjeta-carta {
+        padding: 23px;
+    }
+
+    .tarjeta-carta {
+        max-height: 88vh;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.65rem;
+    }
+
+    p {
+        font-size: 1.08rem;
+        line-height: 1.75;
+    }
+
+    .flor {
+        width: 85px;
+        height: 85px;
+    }
+
+    .flor-1 { --x: 0px; --y: -130px; }
+    .flor-2 { --x: 92px; --y: -92px; }
+    .flor-3 { --x: 130px; --y: 0px; }
+    .flor-4 { --x: 92px; --y: 92px; }
+    .flor-5 { --x: 0px; --y: 130px; }
+    .flor-6 { --x: -92px; --y: 92px; }
+    .flor-7 { --x: -130px; --y: 0px; }
+    .flor-8 { --x: -92px; --y: -92px; }
+
 }

@@ -1,75 +1,199 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FELIZ 9 MESES! ❤️</title>
+
+    <title>Feliz 9 meses ❤️</title>
+
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Tipografías elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
+    <!-- INTRODUCCIÓN DE FLORES -->
+    <div id="intro-flores">
+
+        <div class="circulo-flores">
+
+            <img class="flor flor-1"
+            src="https://img.magnific.com/psd-gratis/lirios-rosados-ramo-flores-elegantes-flor-primavera_632498-55738.jpg?semt=ais_hybrid&w=740&q=80">
+
+            <img class="flor flor-2"
+            src="https://img.magnific.com/psd-gratis/elegantes-flores-blancas-ilustracion-botanica_191095-81040.jpg?semt=ais_hybrid&w=740&q=80">
+
+            <img class="flor flor-3"
+            src="https://i.pinimg.com/474x/0c/ac/3b/0cac3b6df3716cbae962f19adcb54d90.jpg">
+
+            <img class="flor flor-4"
+            src="https://img.magnific.com/psd-gratis/lirios-rosados-ramo-flores-elegantes-flor-primavera_632498-55738.jpg?semt=ais_hybrid&w=740&q=80">
+
+            <img class="flor flor-5"
+            src="https://img.magnific.com/psd-gratis/elegantes-flores-blancas-ilustracion-botanica_191095-81040.jpg?semt=ais_hybrid&w=740&q=80">
+
+            <img class="flor flor-6"
+            src="https://i.pinimg.com/474x/0c/ac/3b/0cac3b6df3716cbae962f19adcb54d90.jpg">
+
+            <img class="flor flor-7"
+            src="https://img.magnific.com/psd-gratis/lirios-rosados-ramo-flores-elegantes-flor-primavera_632498-55738.jpg?semt=ais_hybrid&w=740&q=80">
+
+            <img class="flor flor-8"
+            src="https://img.magnific.com/psd-gratis/elegantes-flores-blancas-ilustracion-botanica_191095-81040.jpg?semt=ais_hybrid&w=740&q=80">
+
+        </div>
+
+        <div class="mensaje-intro">
+            <span>Un detalle preparado con amor</span>
+        </div>
+
+    </div>
+
+
+    <!-- DECORACIONES DE FONDO -->
     <div class="decoraciones">
         <span class="flotante">🌸</span>
-        <span class="flotante">✨</span>
-        <span class="flotante">🐱</span>
-        <span class="flotante">💖</span>
+        <span class="flotante">✧</span>
+        <span class="flotante">🌷</span>
+        <span class="flotante">♡</span>
         <span class="flotante">🌸</span>
     </div>
 
+
     <div class="contenedor-principal">
-        
-        <div id="pantalla-musica" class="tarjeta">
-            <img src="https://media.tenor.com/AOEUuNp0RoAAAAAM/hello-kitty-hi.gif" alt="Hello Kitty Piano" class="gif-kitty">
-            <h2>Una canción para ti... 🌸</h2>
-            
-            <p>Te recomiendo activar la musica para que escuches como siento yo nuestro amor...Lo activo?</p>
+
+        <!-- PANTALLA DE MÚSICA -->
+        <div id="pantalla-musica" class="tarjeta oculto">
+
+            <img
+            src="https://media.tenor.com/AOEUuNp0RoAAAAAM/hello-kitty-hi.gif"
+            alt="Hello Kitty Piano"
+            class="gif-kitty">
+
+            <h2>Una canción para ti...</h2>
+
+            <p>
+                Te recomiendo activar la música para que escuches
+                cómo siento yo nuestro amor.
+                ¿La activamos?
+            </p>
+
             <div class="botones">
-                <button onclick="gestionarMusica(true)" class="btn btn-si">Sí, por favor ✨</button>
-                <button onclick="gestionarMusica(false)" class="btn btn-no">No, gracias</button>
+
+                <button onclick="gestionarMusica(true)" class="btn btn-si">
+                    Sí, por favor ✨
+                </button>
+
+                <button onclick="gestionarMusica(false)" class="btn btn-no">
+                    No, gracias
+                </button>
+
             </div>
         </div>
 
+
+        <!-- PANTALLA DEL SOBRE -->
         <div id="pantalla-sobre" class="tarjeta oculto">
-            <img src="https://i.pinimg.com/originals/be/68/19/be6819a60d1d642b43ae607ea853253c.gif" alt="Hello Kitty Love" class="gif-kitty">
-            <h2>¡Tienes una carta! ✉️</h2>
-            <p>Haz clic abajo para abrirla...</p>
-            <button onclick="abrirCarta()" class="btn btn-abrir">Abrir Carta 💖</button>
+
+            <img
+            src="https://i.pinimg.com/originals/be/68/19/be6819a60d1d642b43ae607ea853253c.gif"
+            alt="Hello Kitty Love"
+            class="gif-kitty">
+
+            <h2>¡Tienes una carta!</h2>
+
+            <p>Hay unas palabras que preparé especialmente para ti...</p>
+
+            <button onclick="abrirCarta()" class="btn btn-abrir">
+                Abrir carta ♡
+            </button>
+
         </div>
 
+
+        <!-- CARTA PRINCIPAL -->
         <div id="pantalla-carta" class="tarjeta-carta oculto">
-            <div class="borde-flores">🌸 🌸 🌸 🌸 🌸 🌸 🌸</div>
-            
-            <div class="contenido-texto">
-                <h1>Para la chica más especial para mi ✨</h1>
-                <p>Hola Amor,Quería hacerte un detalle totalmente diferente, hecho a mi manera y combinando cosas que me recuerdan a ti  (no se si te gusta HelloKitty).</p>
-                <p>No me canso de decir lo hermosa que eres para mí...y si sé que es muy pronto para decir muchas cosas, pero mi corazón late por ti y no puedo evitar sentirme así, es por eso que siento la necesidad de demostrarte y decirte lo mucho que te quiero... y esto es solo una pequeña muestra de mi amor para tí. Sabes, en mis planes no estaba el hecho de enamorarme de alguien pero hoy me declaro profundamente enammorado tuyo, y seguro te preguntaras "¿Por qué?" y bueno es porque mi corazon me lo dice y es demasiado terco, realmente me encantas mucho y espero que este pequño detalle te haya gustado te lo hice con mucho amor.</p>
-                <p class="firma">Con mucho amor, <br> Mayer </p>
+
+            <div class="borde-flores">
+                ❀ ───────── ✧ ───────── ❀
             </div>
 
-            <img src="https://i.pinimg.com/originals/44/30/7e/44307eb4a120068376a9997215ae85f3.gif" alt="Hello Kitty Bye" class="gif-kitty-carta">
-            <div class="borde-flores">🌸 🌸 🌸 🌸 🌸 🌸 🌸</div>
+            <div class="contenido-texto">
+
+                <span class="subtitulo">Con todo mi cariño</span>
+
+                <h1>Para la chica más especial para mí</h1>
+
+                <div class="separador">❦</div>
+
+                <p>
+                    Hola, amor.
+                </p>
+
+                <p>
+                    Quería hacerte un detalle totalmente diferente,
+                    hecho a mi manera y combinando algunas cosas
+                    que me recuerdan a ti. No sé si te gusta Hello Kitty,
+                    pero quería incluir algo especial en esta pequeña sorpresa.
+                </p>
+
+                <p>
+                    No me canso de decir lo hermosa que eres para mí.
+                    Sé que quizá es muy pronto para expresar tantas cosas,
+                    pero mi corazón late por ti y no puedo evitar sentirme así.
+                    Es por eso que siento la necesidad de demostrarte y decirte
+                    lo mucho que te quiero. Y esto es solamente una pequeña
+                    muestra de todo el cariño que siento por ti.
+                </p>
+
+                <p>
+                    ¿Sabes? En mis planes no estaba enamorarme de alguien,
+                    pero hoy puedo decir que estoy profundamente enamorado
+                    de ti. Seguramente te preguntarás: «¿Por qué?».
+                    Y bueno, porque así me lo dice el corazón, que a veces
+                    puede ser demasiado terco.
+                </p>
+
+                <p>
+                    Realmente me encantas muchísimo y espero que este
+                    pequeño detalle te haya gustado. Lo preparé con mucho
+                    amor, pensando en ti y en lo especial que eres para mí.
+                </p>
+
+                <div class="separador">❦</div>
+
+                <p class="firma">
+                    Con mucho amor,
+                    <span>Mayer</span>
+                </p>
+
+            </div>
+
+            <img
+            src="https://i.pinimg.com/originals/44/30/7e/44307eb4a120068376a9997215ae85f3.gif"
+            alt="Hello Kitty Bye"
+            class="gif-kitty-carta">
+
+            <div class="borde-flores">
+                ❀ ───────── ✧ ───────── ❀
+            </div>
+
         </div>
+
     </div>
 
+
+    <!-- MÚSICA -->
     <audio id="musica-fondo" src="musica.mp3" loop></audio>
 
-    <script>
-        const musica = document.getElementById('musica-fondo');
 
-        // Controla la reproducción local e intercambia la pantalla
-        function gestionarMusica(reproducir) {
-            if (reproducir) {
-                musica.play().catch(e => console.log("El navegador bloqueó el autoplay o no encuentra el archivo: ", e));
-            }
-            document.getElementById('pantalla-musica').classList.add('oculto');
-            document.getElementById('pantalla-sobre').classList.remove('oculto');
-        }
+    <script src="script.js"></script>
 
-        // Pasa del sobre a la carta abierta
-        function abrirCarta() {
-            document.getElementById('pantalla-sobre').classList.add('oculto');
-            document.getElementById('pantalla-carta').classList.remove('oculto');
-        }
-    </script>
 </body>
 </html>
