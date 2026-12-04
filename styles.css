@@ -547,3 +547,166 @@ p {
     .flor-8 { --x: -92px; --y: -92px; }
 
 }
+
+
+/* =====================================
+   PANTALLA DE TRANSICIÓN
+===================================== */
+
+.pantalla-transicion {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 2000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(247, 238, 231, 0.96);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.5s ease,
+                visibility 0.5s ease;
+}
+
+.pantalla-transicion.activa {
+
+    opacity: 1;
+    visibility: visible;
+
+}
+
+.mensaje-transicion {
+
+    width: 85%;
+    max-width: 380px;
+
+    padding: 35px 25px;
+
+    background: #f5eee6;
+
+    border: 1px solid #9a6870;
+
+    text-align: center;
+
+    transform: translateY(20px) scale(0.95);
+
+    opacity: 0;
+
+    transition: all 0.5s ease;
+}
+
+.pantalla-transicion.activa .mensaje-transicion {
+
+    transform: translateY(0) scale(1);
+
+    opacity: 1;
+
+}
+
+.icono-transicion {
+
+    font-size: 3rem;
+
+    color: #722f3e;
+
+    margin-bottom: 10px;
+
+    animation: latido 1.2s infinite ease-in-out;
+}
+
+@keyframes latido {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+}
+
+.mensaje-transicion h2 {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 1.9rem;
+
+    color: #722f3e;
+
+    margin-bottom: 10px;
+
+}
+
+.mensaje-transicion p {
+
+    text-align: center;
+
+    font-size: 1.1rem;
+
+    color: #75565b;
+
+}
+
+
+/* =====================================
+   BARRA DE CARGA
+===================================== */
+
+.carga-transicion {
+
+    width: 100%;
+
+    height: 5px;
+
+    background: #e4d5ca;
+
+    margin-top: 25px;
+
+    overflow: hidden;
+
+}
+
+.barra-carga {
+
+    height: 100%;
+
+    width: 0%;
+
+    background: #8c4355;
+
+}
+
+.pantalla-transicion.activa .barra-carga {
+
+    animation: cargar 1.8s ease-in-out forwards;
+
+}
+
+@keyframes cargar {
+
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+
+}
+
+
+/* =====================================
+   OCULTAR CARGA CUANDO NO SE NECESITE
+===================================== */
+
+.carga-transicion.sin-carga {
+
+    display: none;
+
+}
